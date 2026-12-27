@@ -33,13 +33,13 @@ TOOLS = [
     }, 
     {
             "name":"list_files",
-            "description":"Fetch all the files present at the given path. Returns the file's list",
+            "description":"Fetch all the files present at the given path. Returns one file path per line",
             "input_schema":{
                 "type":"object",
                 "properties":{
                     "path":{
                         "type":"string",
-                        "description":"Path to the file ,relative to the project root"
+                        "description":"Path to the Directory ,relative to the project root",
                     },
                 },
                 "required":["path"],
@@ -49,3 +49,10 @@ TOOLS = [
         }, 
 
 ]
+
+def execute_tools(name, args):
+    if name == "read_file":
+        return read_file(args["path"])
+    elif name == "list_files":
+        return list_files(args["path"])
+    return f"unknown tool: {name}"
