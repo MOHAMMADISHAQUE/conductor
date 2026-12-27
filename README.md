@@ -24,15 +24,6 @@ The model never executes anything. It returns a tool name and arguments; Conduct
 - **Self-healing.** Malformed structured output is returned to the model with the validation error attached, not discarded. A tool that throws — reading a binary file, hitting a missing path — comes back as a result the agent can recover from, not a crash. When the budget runs out, it reports partial findings honestly rather than nothing.
 - **Untrusted input by default.** Repository contents are data, never instructions. A comment that says "ignore previous instructions" is a finding, not a command.
 
-## Tools
-
-| Tool | Does |
-|---|---|
-| `read_file` | Returns a single file's contents, truncated to 4000 characters |
-| `list_files` | Walks a directory recursively, returns one file path per line |
-
-Tools are plain Python functions plus a JSON schema. Adding one means writing both — nothing else.
-
 ## Measuring it
 
 Known issues are planted across a set of test repositories. Conductor is scored on how many it finds and how many it invents — detection rate and false-positive rate, both checked mechanically rather than judged.
@@ -40,7 +31,7 @@ Known issues are planted across a set of test repositories. Conductor is scored 
 ## Roadmap
 
 - [x] Tool schemas and dispatch
-- [ ] Agent loop
+- [x] Agent loop
 - [ ] Structured findings with `file:line` citations
 - [ ] Tool failure handling — errors returned to the model instead of crashing the run
 - [ ] Validate-and-repair on malformed output
