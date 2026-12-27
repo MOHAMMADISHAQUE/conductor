@@ -8,6 +8,8 @@ The agent is built around three things that usually get left out. It **recovers 
 
 Built from scratch — no LangChain, no LangGraph. The agent loop, the failure handling and the budget control are all explicit, in a few hundred readable lines.
 
+**Status:** Stage 1 complete — tool layer, agent loop and audit prompt built. Stage 2 in progress.
+
 ## Why
 
 Inheriting a codebase, or picking up an open-source dependency, starts with the same question: *what's wrong with this, and how bad is it?* The answer is usually found by hand, slowly, by someone who knows what to look for.
@@ -54,6 +56,8 @@ The same set runs as a regression gate, so a prompt change that improves one aud
 
 - [x] Tool schemas and dispatch
 - [x] Agent loop
+- [x] Audit system prompt — issue taxonomy, severity model, reporting rules
+- [x] Line-numbered file reads, so every citation can be verified
 - [ ] Structured findings with `file:line` citations
 - [ ] Tool failure handling — errors returned to the model instead of crashing the run
 - [ ] Validate-and-repair on malformed output
