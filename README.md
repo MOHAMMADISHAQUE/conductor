@@ -52,6 +52,19 @@ Conductor is then scored on two numbers: **detection rate**, how many planted is
 
 The same set runs as a regression gate, so a prompt change that improves one audit and quietly breaks three others gets caught.
 
+## First run
+
+Conductor's first end-to-end run was pointed at its own source. In four steps it listed the
+tree, read the four files in `src/`, then went back to the repository root unprompted to check
+whether `.env` was gitignored — a question it could not answer from `src/` alone.
+
+It returned eleven findings, ranked by severity, each citing a line. Four were real defects:
+the file tools could read any path on the machine, an unhandled tool exception would destroy a
+run mid-audit, two loop paths could crash on an unexpected stop reason, and directory listing
+walked `venv/` without limit.
+
+The full trace and report: [`docs/first-run.md`](docs/first-run.md).
+
 ## Roadmap
 
 - [x] Tool schemas and dispatch
