@@ -2,6 +2,8 @@ from src.client import get_client
 
 from src.tools import TOOLS, execute_tools
 
+from src.prompts import SYSTEM_PROMPT
+
 
 
 def run(question, max_steps=10):
@@ -18,6 +20,7 @@ def run(question, max_steps=10):
             max_tokens=16000,
             tools=TOOLS,
             messages=messages,
+            system=SYSTEM_PROMPT,
         )
         if response.stop_reason == "end_turn":
             return next (b.text for b in response.content if b.type == "text")

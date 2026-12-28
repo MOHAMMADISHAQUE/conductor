@@ -2,7 +2,13 @@ import os
 
 def read_file(path): 
     with open(path) as f:
-        return f.read()[:4000]
+        text = f.read()[:4000]
+    lines = text.splitlines()
+    numbered = []
+    for i, line in enumerate(lines, start=1):
+       numbered.append(f"{i}: {line}") 
+    return "\n".join(numbered)
+
 
 def list_files(path):
     paths = []
@@ -17,7 +23,7 @@ def list_files(path):
 TOOLS = [
     {
         "name":"read_file",
-        "description":"Read the contents of a single file at the given path. Returns the file's text, truncated to the first 4000 characters.",
+        "description":"Read the contents of a single file at the given path. Returns the file's text with each line prefixed by its line number, truncated to the first 4000 characters. Use these line numbers when citing findings.",
         "input_schema":{
             "type":"object",
             "properties":{
